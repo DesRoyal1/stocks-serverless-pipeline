@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Movers Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">AWS Serverless Pipeline</p>
+        <h1>Top Stock Movers</h1>
+        <p class="subtitle">
+          Daily biggest mover from the watchlist, powered by Lambda, DynamoDB, API Gateway, and EventBridge.
+        </p>
+      </div>
+      <button id="refreshBtn">Refresh</button>
+    </header>
+
+    <section class="stats">
+      <div class="card stat-card">
+        <span class="label">Records Loaded</span>
+        <span class="value" id="recordCount">--</span>
+      </div>
+      <div class="card stat-card">
+        <span class="label">Latest Winner</span>
+        <span class="value" id="latestWinner">--</span>
+      </div>
+      <div class="card stat-card">
+        <span class="label">Largest Move</span>
+        <span class="value" id="largestMove">--</span>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="section-header">
+        <div>
+          <h2>Last 7 Days</h2>
+          <p>Biggest absolute percentage mover from your watchlist</p>
+        </div>
+      </div>
+
+      <div id="loadingState" class="state">Loading data...</div>
+      <div id="errorState" class="state error hidden">Could not load stock movers.</div>
+      <div id="emptyState" class="state hidden">No records yet. Run the ingestion Lambda once.</div>
+
+      <div class="table-wrap hidden" id="tableWrap">
+        <table id="moversTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Symbol</th>
+              <th>% Change</th>
+              <th>Closing Price</th>
+              <th>Direction</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Built by Desmond Royal • Serverless Stock Movers Pipeline
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
